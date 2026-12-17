@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manash | Video Editing for Hotels, Resorts &amp; Villas</title>
+<meta name="description" content="Reels and promo video editing for hotels, resorts, homestays and villas. Free sample edit before you decide.">
+<meta property="og:title" content="Manash | Video Editing for Hotels, Resorts &amp; Villas">
+<meta property="og:description" content="Reels that make guests want to book. Free sample edit.">
+<!-- After hosting, replace YOUR-DOMAIN so WhatsApp can show the preview image -->
+<meta property="og:image" content="https://YOUR-DOMAIN/posters/og.jpg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<nav class="wrap" aria-label="Main"><span class="brand">Manash</span><a href="#pricing">Pricing</a></nav>
+<main>
+<header class="hero wrap">
+<div><h1 data-t="hero.title"></h1><p data-t="hero.sub"></p>
+<div class="btns"><a class="btn gold wa" data-t="hero.chat"></a><a class="btn ghost" href="#work" data-t="hero.watch"></a></div>
+<p class="trust" data-t="hero.trust"></p></div>
+<div class="reels"><div class="phone side"><video class="loop" data-src="videos/hero-left.mp4" poster="posters/poster-7.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="phone"><video id="heroVideo" muted loop playsinline preload="none" aria-label="Preview of an edited resort reel"></video></div><div class="phone side"><video class="loop" data-src="videos/hero-right.mp4" poster="posters/poster-10.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div></div>
+</header>
+<section id="work" class="wrap"><h2 data-t="workTitle"></h2><p data-t="workHint"></p><div id="grid" class="grid"></div><div class="band"><p data-t="hero.trust"></p><a class="btn gold wa" data-t="hero.chat"></a></div></section>
+<section class="wrap"><h2 data-t="reviews.title"></h2><div id="reviews" class="reviews"></div><p class="note" data-t="reviews.note"></p></section>
+<section class="wrap split"><h2 data-t="getTitle"></h2><div><ul id="get" class="three"></ul><p data-t="getNote"></p></div></section>
+<section class="wrap split" id="pricing"><h2 data-t="priceTitle"></h2><div><p id="includes" class="includes"></p><div id="plans"></div>
+<div class="bulk fade"><div><h3 data-t="bulk.title"></h3><p data-t="bulk.text"></p></div><a id="bulk" class="btn ghost" data-t="bulk.button"></a></div>
+<p data-t="payNote"></p></div></section>
+<section class="wrap split"><h2 data-t="howTitle"></h2><div><ol id="steps" class="three"></ol></div></section>
+<aside class="wrap also"><p data-t="also.text"></p><a id="also" target="_blank" rel="noopener" data-t="also.label"></a></aside>
+<section class="wrap final"><h2 data-t="final.title"></h2><a class="btn gold big wa" data-t="final.button"></a></section>
+</main>
+<footer class="wrap"><p data-t="footer"></p><a id="phone" class="wa"></a></footer>
+<a class="float wa" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg></a>
+<dialog id="box" aria-label="Video player"><video id="player" controls playsinline></video>
+<div class="bar"><button id="prev" aria-label="Previous video">‹</button><span id="label" aria-live="polite"></span><button id="next" aria-label="Next video">›</button><button id="close" aria-label="Close">✕</button></div></dialog>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
