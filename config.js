@@ -2,7 +2,7 @@
 window.CONFIG = {
   whatsapp: "919258711610", phoneLabel: "+91 92587 11610",
   message: "Hi Manash, I saw your video portfolio and want a free sample edit.",
-  hero: { title: "Reels that make guests want to book.", sub: "Video editing for hotels, resorts, homestays and villas.", chat: "Chat on WhatsApp", watch: "Watch my work", trust: "Free sample edit before you decide.", video: "videos/hero.mp4", poster: "posters/poster-2.jpg" },
+  hero: { title: "Reels that make guests want to book.", sub: "Video editing for hotels, resorts, homestays and villas.", chat: "Chat on WhatsApp", watch: "Watch my work", trust: "Free sample edit before you decide.", video: "videos/hero.mp4", poster: "posters/hero-center.jpg" },
   workTitle: "Watch my work", workHint: "Tap a video to play it with sound.",
   videos: [
     ["videos/video-7.mp4", "posters/poster-7.jpg", "Wedding at a hill villa"],
@@ -19,6 +19,15 @@ window.CONFIG = {
   reviews: { nextTitle: "Your property could be next", nextText: "Send a few clips and see a free sample first.", nextButton: "Get my free sample",
     people: [], // real reviews only: ["Their words", "Name", "Property or role", "posters/photo.jpg (optional)"]
     title: "What my client said", note: "WhatsApp replies from a resort client while reviewing draft video and photo edits.", items: [["posters/review-1.jpg", "this looks good"], ["posters/review-2.jpg", "generally its good"], ["posters/review-3.jpg", "your on the right track, for video"], ["posters/review-4.jpg", "but its good"], ["posters/review-5.jpg", "Ya looks good"]] },
+  testimonials: { title: "Real clients. Real stories.", sub: "See what people say about our video editing & theme-based photography services.",
+    items: [ // [quote, name, role, photo]
+      ["Absolutely loved the video editing! The transitions, effects, and overall storytelling were exactly what I wanted. Highly recommended!", "Aarav Sharma", "Content Creator", "testimonials/aarav.jpg"],
+      ["The themed photos turned out amazing! Every detail was carefully captured, and the editing made the pictures look stunning.", "Riya Kapoor", "Lifestyle Influencer", "testimonials/riya.jpg"],
+      ["Great editing skills and attention to detail. My videos now look much more engaging and professional.", "Rahul Verma", "YouTube Creator", "testimonials/rahul.jpg"],
+      ["I wanted something creative and different for my brand photos, and the results exceeded my expectations!", "Ananya Singh", "Personal Brand Owner", "testimonials/ananya.jpg"],
+      ["Fantastic experience! The video edits were clean, modern, and engaging. Everything was delivered with great attention to detail.", "Arjun Mehta", "Social Media Manager", "testimonials/arjun.jpg"],
+      ["From creative concepts to the final edited photos, everything was handled beautifully. Loved the results!", "Sneha Gupta", "Small Business Owner", "testimonials/sneha.jpg"]
+    ] },
   getTitle: "What you get",
   get: [["film", "Reels & short property promos"], ["route", "Drone and walkthrough edits"], ["sliders", "Colour grading & music sync"]],
   getNote: "Delivered in 9:16, ready to post on Instagram Reels.",

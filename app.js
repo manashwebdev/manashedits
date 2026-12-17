@@ -13,6 +13,10 @@ C.reviews.people.forEach(([quote, name, role, photo]) => {
   $("#reviews").append(card);
 });
 $("#reviews").insertAdjacentHTML("beforeend", `<div class="next fade"><h3>${C.reviews.nextTitle}</h3><p>${C.reviews.nextText}</p><a class="btn gold wa">${C.reviews.nextButton}</a></div>`);
+const tmSet = () => { const s = document.createElement("div"); s.className = "tm-set";
+  s.innerHTML = C.testimonials.items.map(([q, name, role, photo]) => `<article class="tmc"><img src="${photo}" alt="${name}" width="88" height="88" loading="lazy"><h3>${name}</h3><small>${role}</small><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“${q}”</blockquote></article>`).join(""); return s; };
+const tmA = tmSet(), tmB = tmSet(); tmB.setAttribute("aria-hidden", "true"); tmB.querySelectorAll("img").forEach(i => i.alt = "");
+$("#tmTrack").append(tmA, tmB);
 $("#steps").innerHTML = C.steps.map(t => `<li class="fade">${t}</li>`).join("");
 $("#includes").textContent = "Each includes: " + C.includes.join(", ").toLowerCase() + ".";
 $("#plans").innerHTML = C.plans.map(p => `<div class="plan fade ${p.popular ? "pop" : ""}"><div>${p.popular ? `<span class="badge">${C.popularLabel}</span>` : ""}<h3>${p.name}</h3><p>${p.per}</p></div><strong>${p.price}</strong><a class="btn ${p.popular ? "gold" : ""}" data-plan="${p.name}">${C.choose} ${p.name}</a></div>`).join("");
@@ -22,7 +26,11 @@ wa($("#bulk"), C.bulk.message);
 $("#also").href = C.also.link; $("#phone").textContent = "WhatsApp " + C.phoneLabel;
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const hero = $("#heroVideo"); hero.poster = C.hero.poster; hero.muted = true;
-if (!still && !navigator.connection?.saveData) { hero.src = C.hero.video; hero.play().catch(() => {}); all(".loop").forEach(v => { v.muted = true; v.src = v.dataset.src; v.play().catch(() => {}); }); }
+if (!navigator.connection?.saveData) { hero.src = C.hero.video; hero.play().catch(() => {}); all(".loop").forEach(v => { v.muted = true; v.src = v.dataset.src; v.play().catch(() => {}); }); }
+const reels = [hero, ...all(".loop")];
+reels.forEach(v => { v.loop = true; v.muted = true; v.addEventListener("ended", () => { v.currentTime = 0; v.play().catch(() => {}); }); v.addEventListener("pause", () => { if (!document.hidden && !box.open && !v.ended) v.play().catch(() => {}); }); });
+const keepAlive = () => { if (hero.src && !box.open) reels.forEach(v => { if (v.paused) v.play().catch(() => {}); }); };
+document.addEventListener("visibilitychange", keepAlive); addEventListener("focus", keepAlive); addEventListener("pageshow", keepAlive); addEventListener("touchstart", keepAlive, { passive: true, once: true }); setInterval(keepAlive, 1500);
 const box = $("#box"), player = $("#player"); let n = 0;
 const show = i => { n = (i + C.videos.length) % C.videos.length; const [src, poster, label] = C.videos[n];
   player.poster = poster; player.src = src; $("#label").textContent = label; player.play().catch(() => {}); };
@@ -34,7 +42,7 @@ C.videos.forEach(([src, poster, label], i) => {
     b.onmouseenter = () => { if (!v.src) v.src = src; v.muted = true; v.classList.add("on"); v.play().catch(() => {}); };
     b.onmouseleave = () => { v.classList.remove("on"); v.pause(); };
   }
-  b.onclick = () => { v.pause(); hero.pause(); all(".loop").forEach(v => v.pause()); box.showModal(); show(i); };
+  b.onclick = () => { v.pause(); box.showModal(); show(i); };
   $("#grid").append(b);
 });
 $("#prev").onclick = () => show(n - 1); $("#next").onclick = () => show(n + 1); $("#close").onclick = () => box.close();
